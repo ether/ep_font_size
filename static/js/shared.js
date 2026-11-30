@@ -18,7 +18,10 @@ const fontSize = inlineAttribute({attr: 'font-size'});
 // factory only reads `class="font-size:14"` (the form ep_font_size
 // emits on export), so any externally-pasted HTML using the standard
 // CSS form would silently lose its size.
-const STYLE_FONT_SIZE_RE = /(?:^|;|\s)font-size\s*:\s*([0-9]+(?:\.[0-9]+)?)\s*(px|pt|em|rem)?\s*(?:;|$)/i;
+const STYLE_FONT_SIZE_RE = new RegExp(
+    /(?:^|;|\s)font-size\s*:\s*/.source +
+    /([0-9]+(?:\.[0-9]+)?)\s*(px|pt|em|rem)?\s*(?:;|$)/.source,
+    'i');
 
 // Map a CSS font-size to the nearest supported toolbar size. Sizes are
 // integer pt/px values; Word commonly emits half-points (e.g. 11pt is
