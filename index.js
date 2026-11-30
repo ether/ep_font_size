@@ -13,7 +13,7 @@ exports.eejsBlock_editbarMenuLeft = template('ep_font_size/templates/editbarButt
 exports.eejsBlock_dd_format = template('ep_font_size/templates/fileMenu.ejs');
 
 exports.eejsBlock_timesliderStyles = rawHTML(
-  `<style>${eejs.require('ep_font_size/static/css/size.css')}</style>`
+    `<style>${eejs.require('ep_font_size/static/css/size.css')}</style>`,
 );
 
 exports.padInitToolbar = (hookName, args, cb) => {

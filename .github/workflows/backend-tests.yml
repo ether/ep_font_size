@@ -31,7 +31,7 @@ jobs:
     steps:
       -
         name: Install libreoffice
-        uses: awalsh128/cache-apt-pkgs-action@v1.6.0
+        uses: awalsh128/cache-apt-pkgs-action@v1.6.3
         with:
           packages: libreoffice libreoffice-pdfimport
           version: 1.0
@@ -42,11 +42,11 @@ jobs:
           repository: ether/etherpad-lite
           ref: ${{ matrix.core_ref }}
           path: etherpad-lite
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         name: Install Node.js
         with:
           node-version: ${{ matrix.node }}
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6.1.1
         name: Install pnpm
         with:
           package_json_file: ./etherpad-lite/package.json
@@ -55,7 +55,7 @@ jobs:
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         name: Setup pnpm cache
         with:
           path: ${{ env.STORE_PATH }}
